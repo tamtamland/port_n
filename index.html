@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>制作帳 | Webクリエイター 田村陽一 Portfolio</title>
+  <meta name="description" content="Webクリエイター田村陽一のポートフォリオ。HTML・CSS・JavaScriptによるサイト制作と動画編集の実績・制作物を掲載しています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="img/tam.jpeg">
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="mark"><img src="img/tam.jpeg" alt="田村のロゴ"></span>制作帳</div>
+      <nav class="links" id="navLinks">
+        <a href="#about">自己紹介</a>
+        <a href="#jisseki">実績</a>
+        <a href="#teian">提案作品</a>
+        <a href="#gakushu">制作</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <button class="burger" id="burgerBtn" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="mv">
+    <img class="mv-bg" src="img/panorama.webp" alt="上富良野パノラマロードの風景">
+
+    <!-- 斜め上からtext流したい時は書き換える　style-flow ,中央 stye-center-->
+    <div class="mv-text style-center">
+      <div class="mv-line" id="mvLine1"></div>
+      <div class="mv-line mv-line2" id="mvLine2"></div>
+    </div>
+    <p class="mv-credit">Photo by Y.Tamura（iPhone撮影）</p>
+  </section>
+
+
+  <section id="about" class="hero wrap reveal">
+    <div class="eyebrow">Web / Video Craft — Portfolio</div>
+    <h1 class="headline"><span class="brush">ゼロから、形にする。</span></h1>
+    <p class="lead">
+      「世の中に残せる仕事がしたい」という思いから、Web制作の道へ。2023年からYouTubeでのサムネイル制作・動画配信を独学でスタートし、2024年に職業訓練校でWebデザインの基礎を学んだのち、2026年にDHWスクールでWeb制作を習得しました。スクールではクライアントワークも経験済みです。
+      営業やコールセンターで培ったコミュニケーション力を活かし、要望を的確に汲み取りながらクイックレスポンスを心がけています。
+    </p>
+
+    <div class="idcard">
+      <!-- <div class="photo">写真<br>(任意)</div> -->
+      <div class="photo"><img src="img/profile.webp" alt="田村陽一のプロフィール写真" width="400" height="400"></div>
+      <div class="meta">
+        <div class="name">田村 陽一<span class="nowrap">（たむら よういち）</span></div>
+        <div class="tags">
+          <span>Web制作 3年</span><span>動画編集 3年</span><span>実績1件・提案作品1件</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- <section id="skills" class="section wrap reveal"> -->
+    <div class="section-head" style="margin-top:44px;">
+      <h2 class="mincho">主な使用ツール</h2>
+    </div>
+    <div class="toolstrip">
+      <span>HTML</span><span>CSS</span><span>JavaScript（jQuery）</span>
+      <span>Photoshop</span><span>Figma</span><span>Premiere Pro</span>
+      <span>Adobe Firefly</span>
+      <span>FTP（FileZilla）</span><span>WordPress</span><span>PHP</span>
+    </div>
+  </section>
+
+  <section id="jisseki" class="section wrap">
+    <div class="section-head reveal">
+      <div class="stamp jisseki">実績</div>
+      <h2>クライアントワーク</h2>
+    </div>
+    <p class="section-sub reveal">実際にご依頼いただいた案件です。</p>
+
+    <div class="cards">
+      <div class="card" data-aos="fade-right" data-aos-duration="1200">
+        <a class="shot" href="https://tamtamland.com/seitai_s/" target="_blank" rel="noopener"
+          title="サイトを見る（URL要設定）"><img src="img/seitai_sakura.png" alt="整体工房SAKURA トップページ"></a>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">整体工房SAKURA様</div>
+            <span class="badge real">実績</span>
+          </div>
+          <p class="desc">神戸市の鍼灸整体院様のコーポレートサイト。</p>
+          <div class="role"><b>担当：</b>デザイン／コーディング／撮影／AI画像生成</div>
+          <div class="toolrow">
+            <span>HTML</span><span>CSS</span><span>JS（jQuery・AOS）</span><span>Photoshop</span><span>Adobe Firefly</span>
+          </div>
+          <div class="note">院長写真以外は自身で撮影。治療風景・お客様の声はAdobe Fireflyで生成。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teian" class="section wrap">
+    <div class="section-head reveal">
+      <div class="stamp teian">案</div>
+      <h2>提案作品</h2>
+    </div>
+    <p class="section-sub reveal">実際のクライアントブリーフに取り組んだ提案作品です（採用作は別の方のものですが、掲載許可をいただいています）。
+      <br>basic認証 id:test1 / pass:agetake_demo
+
+    </p>
+
+    <div class="cards">
+      <div class="card" data-aos="fade-left" data-aos-duration="1200">
+
+        <a class="shot" href="https://xs693294.xsrv.jp/agetake1/" target="_blank" rel="noopener"
+          title="サイトを見る（URL要設定）"><img src="img/agetake.png" alt="花工房あげたけ"></a>
+
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">あげたけONLINE様</div>
+            <span class="badge lock">提案作品</span>
+          </div>
+          <p class="desc">フラワーリース専門店様の実案件ブリーフに基づく提案作品。最終的には別の方の提案が採用されました。</p>
+          <div class="role"><b>担当：</b>デザイン／コーディング</div>
+          <div class="toolrow">
+            <span>HTML</span><span>CSS</span><span>JS（jQuery）</span><span>Photoshop</span>
+          </div>
+          <div class="note">
+            クライアント様のご厚意によりポートフォリオ公開の許可を得ています。実際に公開されている公式サイトとは異なります。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gakushu" class="section wrap">
+    <div class="section-head reveal">
+      <div class="stamp gakushu">学</div>
+      <h2>学習制作<span class="h2-note">（完全オリジナル）</span></h2>
+    </div>
+    <p class="section-sub reveal">企画から自身で手がけた練習作品です。</p>
+    <h3 class="sub-head reveal">HTML/CSS制作</h3>
+    <!-- 上記追記1208 -->
+    <div class="cards">
+      <div class="card" data-aos="fade-right" data-aos-duration="1200">
+        <a class="shot" href="https://tamtamland.com/0431sakura_b/" target="_blank" rel="noopener"
+          title="サイトを見る（URL要設定）"><img src="img/tokyo_sakura.png" alt="2024年東京桜5選サイト"></a>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">2024年東京桜5選サイト</div>
+            <span class="badge study">学習制作</span>
+          </div>
+          <p class="desc">YouTube投稿の経験から「動画を埋め込んだサイト」を作りたくて企画。</p>
+          <div class="role"><b>担当：</b>企画／撮影／動画編集／画像編集／デザイン／コーディング</div>
+          <div class="toolrow">
+            <span>HTML</span><span>CSS</span><span>JS（Bxslider）</span><span>Premiere Pro</span><span>After
+              Effects</span>
+          </div>
+          <div class="highlight">
+            <b>工夫：</b>音声カット＋Video Pro Converterで、動画を10.99MB→2.6MBに圧縮し表示速度を確保。
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-left" data-aos-duration="1200">
+        <a class="shot" href="https://tamtamland.com/0603b/" target="_blank" rel="noopener" title="サイトを見る（URL要設定）"><img
+            src="img/syarou.png" alt="Ai架空社会保険労務士事務所サイト"></a>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">Ai架空社会保険労務士事務所サイト</div>
+            <span class="badge study">学習制作・架空案件</span>
+          </div>
+          <p class="desc">社労士試験の勉強会経験から、相談窓口となる事務所を想定して企画。</p>
+          <div class="role"><b>担当：</b>企画／リサーチ／デザイン／コーディング／サイトマップ設計</div>
+          <div class="toolrow">
+            <span>HTML</span><span>CSS</span><span>JS（jQuery）</span><span>Adobe XD</span><span>Squoosh</span>
+          </div>
+          <div class="highlight">
+            <b>工夫：</b>同業種30社以上をリサーチ。あえてハンバーガーメニューを使わず、業界内での視認性を意識したナビ設計に。
+          </div>
+          <!-- 下記追記1208 -->
+          <p class="link-note">→ WordPress版あり（下記）</p>
+        </div>
+      </div>
+    </div>
+    <!-- 下記wordPress追記1207 -->
+    <h3 class="sub-head reveal">WordPress制作</h3>
+    <div class="cards">
+      <div class="card" data-aos="fade-right" data-aos-duration="1200">
+        <a class="shot" href="https://tamtamland.com/0603b2/" target="_blank" rel="noopener" title="サイトを見る">
+          <video class="shot-video" src="video/sharoushi-wp.mp4" poster="img/sharoushi-wp.webp" autoplay muted loop
+            playsinline></video>
+        </a>
+        <div class="card-body">
+          <div class="card-title-row">
+            <!-- <div class="card-title">Ai架空社会保険労務士事務所サイト（WordPress版）</div> -->
+            <div class="card-title">Ai架空社会保険労務士事務所サイト<span class="nowrap">（WordPress版）</span></div>
+            <span class="badge study">学習制作・WordPress</span>
+          </div>
+          <p class="desc">上記の静的サイトを、オリジナルテーマとしてWordPress化しました。会社概要・料金表・アクセスなど6ページを固定ページで管理し、メニューも管理画面から編集できる構成にしています。
+          </p>
+          <div class="role"><b>担当：</b>WordPressテーマ化／PHP</div>
+          <div class="toolrow">
+            <span>HTML</span><span>CSS</span><span>JS（jQuery）</span><span>PHP</span><span>WordPress</span>
+          </div>
+          <p class="link-note">静的版から移行／※架空サイトのため一部リンクはダミーです</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ここから追加（バナー制作 1209） -->
+    <h3 class="sub-head reveal">バナー制作</h3>
+    <div class="cards">
+      <div class="card" data-aos="fade-right" data-aos-duration="1200">
+        <div class="shot shot-square"><img class="shot-banner" src="img/banner-rose.webp"
+            alt="ENGLISH ROSE GARDEN 新作コンフィチュールのキャンペーンバナー" width="800" height="800" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">ENGLISH ROSE GARDEN<span class="nowrap">キャンペーンバナー</span></div>
+            <span class="badge study">学習制作・Adobe卒業課題</span>
+      
+          </div>
+          <p class="desc">アドビ クリエイティブカレッジ「Photoshop実践バナー編」（第13期）の卒業課題。新商品「ムーングロウ」「スウィーティ
+            カナリー」の認知と、プレゼントキャンペーンから販売サイトへの誘導が目的。40〜50代の女性向けに、クリーム色を基調に商品のピンクと黄色を薔薇の花びらで取り入れました。</p>
+          <div class="role"><b>担当：</b>企画／デザイン（2026年11月制作・ 約3時間）</div>
+          <div class="toolrow">
+            <span>Photoshop</span>
+          </div>
+          <div class="highlight">
+            <b>工夫：</b>商品を中央に大きく置き、期間と「プレゼント」の文字にメリハリをつけて、スクロール中でもひと目で伝わるようにしました。
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-left" data-aos-duration="1200">
+        <div class="shot shot-square"><img class="shot-banner" src="img/banner-dhw.webp"
+            alt="DHW BEAUTY CLINIC 全身医療脱毛キャンペーンのInstagram広告バナー" width="800" height="800" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div class="card-title">DHW BEAUTY CLINIC<span class="nowrap">医療脱毛バナー</span></div>
+            <span class="badge study">学習制作・デジハリ課題</span>
+          </div>
+          <p class="desc">
+            架空の美容クリニックの全身医療脱毛キャンペーンのInstagram広告。キャンペーンの認知から無料カウンセリングの予約につなげるのが目的で、医療脱毛を初めて検討する25〜34歳の女性に向けて作りました。</p>
+          <div class="role"><b>担当：</b>デザイン（2026年8月制作・ 約3時間）</div>
+          <div class="toolrow">
+            <span>Photoshop</span>
+          </div>
+          <div class="highlight">
+            <b>工夫：</b>料金が気になる人に向けて「全身50ヶ所5回 3,000円」を白い枠で目立たせ、すぐ下に予約ボタンを置きました。
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ここまで追加 -->
+  </section>
+
+  <footer id="contact">
+    <div class="fmark">工房より</div>
+    <p>クリエイティブなご相談、お気軽にお声がけください。</p>
+    <a class="cta-main" href="https://tamtamland.com/0603b/dir_e/index.html" target="_blank" rel="noopener">お問い合わせ</a>
+
+    <p class="sns-lead">制作の裏側や日々の学びはこちらでも発信しています</p>
+    <div class="footer-sns">
+      <a href="https://x.com/Webcre25" class="icon-x" target="_blank" rel="noopener" aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+
+      <a href="https://www.instagram.com/tamtam__tamtam/" class="icon-instagram" target="_blank" rel="noopener"
+        aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a href="https://www.youtube.com/@ytamtam7139" class="icon-youtube" target="_blank" rel="noopener"
+        aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+    </div>
+
+    <!-- <p><a href="/port_n/">ポートフォリオ</a></p> -->
+
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    const burger = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      burger.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+
+
+    // --- MV typewriter ---
+    function typeLine(el, text, stagger, onDone) {
+      el.innerHTML = '';
+      const chars = [...text];
+      chars.forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'mv-char' + (ch === ' ' ? ' space' : '');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.animationDelay = (i * stagger) + 'ms';
+        el.appendChild(span);
+      });
+      const totalTime = chars.length * stagger + 600;
+      if (onDone) setTimeout(onDone, totalTime);
+    }
+    window.addEventListener('load', () => {
+      const line1 = document.getElementById('mvLine1');
+      const line2 = document.getElementById('mvLine2');
+      // typeLineの外側に setTimeout(() => { ... }, 600); を追加
+      setTimeout(() => {
+        typeLine(line1, 'My Portfolio', 70, () => {
+          setTimeout(() => {
+            typeLine(line2, 'Webクリエイターへの道', 90);
+          }, 200);
+        });
+      }, 900);
+    });
+
+
+  </script>
+  <!-- aos. jsファイルを読み込む -->
+  <script src="js/aos.js"></script>
+  <script>AOS.init();</script>
+
+</body>
+
+</html>

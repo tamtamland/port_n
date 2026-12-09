@@ -1,0 +1,906 @@
+:root {
+  --paper: #fceeec;
+  --paper-deep: #f5dfda;
+  --ink: #3d2b26;
+  --ink-soft: #8a6f65;
+  --indigo: #8fa3be;
+  --hanko: #b3604a;
+  --moss: #7fa37a;
+  --rule: #ebd8d2;
+  --card: #ffffff;
+  --sunset: #e8926b;
+}
+* {
+  box-sizing: border-box;
+}
+/* * aos追記でAOSで画面外に要素が出るため横スクロール防止 */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.mincho {
+  font-family: "Shippori Mincho", serif;
+}
+
+/* --- background texture: faint grid like a workshop notebook --- */
+body {
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 42px;
+  background-attachment: fixed;
+  background-color: var(--paper);
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ===========================
+   MV テキスト配置
+   写真の構図に応じてどちらか一方を使う
+   =========================== */
+
+/* --- パターンA: 中央寄せ --- */
+.mv {
+  position: relative;
+  width: 100%;
+  height: 78vh;
+  min-height: 420px;
+  max-height: 760px;
+  overflow: hidden;
+}
+
+.mv-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* img画像の上下の切り取りの％微調整 */
+  object-position: center 60%; /* 重要・大きい値に変更 で画面の上を切り取ることによって下部が見える */
+}
+/* object-fit: coverのとき、object-positionの縦方向(2つ目)の値は、**「画像のどの位置を、表示エリアの同じ位置に合わせるか」**を指定します。
+0% → 画像の上端を、表示エリアの上端に合わせる → 画像の下側が切り取られる
+100% → 画像の下端を、表示エリアの下端に合わせる → 画像の上側が切り取られる */
+
+.mv-text.style-center {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  justify-content: flex-end; /* centerではなく、下寄せに変更 */
+  /* transform: translateX(30px) translateY(-60px); 右に30px、上に60px 文字の位置調整sora.webp用 */
+  gap: 10px;
+  padding-bottom: 4%; /* .mvの高さに対する割合で下からの余白を指定 */
+  padding-left: 24px;
+  padding-right: 24px;
+  text-align: center;
+}
+/* sp用一文字の位置調整panorama.webp用*/
+@media (max-width: 600px) {
+  .mv {
+    height: 62vh;
+    min-height: 360px;
+  }
+
+  .mv-text.style-center {
+    padding-bottom: 10%; /* SPだけ余白を調整 */
+    gap: 4px; /* SPだけ行間を詰める */
+  }
+}
+
+.mv-line {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  color: #fff;
+  text-shadow: 5px 3px 10px #27589c; /* 以前の作品のように青みの影 */
+  white-space: nowrap;
+}
+.mv-line2 {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: clamp(1.3rem, 4.2vw, 2.1rem);
+  text-shadow:
+    2px 1px 8px #27589c,
+    0 0 12px rgba(0, 0, 0, 0.4);
+  /* X: 0, Y: 0 → 文字からズレなく、真下にまっすぐ影を落とす(方向性のない影)
+  12px → ぼかしの広がり。数値が大きいほど、輪郭全体にじんわり広がる
+  rgba(0,0,0,0.4) → 黒を40%の薄さで使用 */
+}
+
+.mv-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: charIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mv-char.space {
+  width: 0.35em;
+}
+@keyframes charIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* text左から流す場合は下記のスタイルを使う html書き換え */
+.mv-text.style-flow {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0;
+  text-align: left;
+  transform: rotate(-15deg);
+  transform-origin: left top;
+  animation: slideInLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+.mv-credit {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  z-index: 2;
+  font-size: 0.7rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 10px;
+  border-radius: 4px;
+  /* text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); */
+  margin: 0;
+}
+
+/* ===== 学習制作：小見出し（1208追記） ~.link-note===== */
+.sub-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 20px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #6b5a55;
+}
+
+.sub-head::before,
+.sub-head::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ===== WordPress版：モックアップ動画 ===== */
+.shot-video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== 静的版とWP版の関連づけ ===== */
+.link-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #a07a70;
+}
+
+/* ===== 途中で折り返さない（1208追記） ===== */
+.nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* sp用にcreditの文字サイズを小さくする */
+@media (max-width: 600px) {
+  .mv-credit {
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: rotate(-15deg) translateX(-60px) translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-15deg) translateX(0) translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .mv {
+    height: 62vh;
+    min-height: 360px;
+  }
+}
+
+/* --- Header / Nav --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(241, 237, 227, 0.92);
+  /* backdrop-filter: blur(6px); */
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.brand {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand .mark {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-family: "Shippori Mincho", serif;
+  overflow: hidden; /* 追加：はみ出た画像を丸くトリミング */
+}
+/* 追記 */
+.brand .mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%; /* 数値を調整して顔位置を合わせる */
+}
+nav.links {
+  display: flex;
+  gap: 28px;
+  font-size: 0.9rem;
+}
+nav.links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+nav.links a:hover {
+  color: var(--indigo);
+}
+
+/* --- hamburger (mobile) --- */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  /* opacity: 0; */
+  /* 0620補正　opacity: 0; の記述safariだと真ん中の線がうまく出ないので削除し下記記述*/
+  background-color: transparent;
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  nav.links {
+    display: none;
+    position: fixed;
+    top: 66px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--paper);
+    z-index: 100;
+    overflow-y: auto;
+  }
+  nav.links.open {
+    display: flex;
+  }
+  nav.links a {
+    padding: 20px 28px;
+    border-top: 1px solid var(--rule);
+    font-size: 1rem;
+  }
+  .burger {
+    display: flex;
+    position: relative;
+    z-index: 110;
+  }
+}
+
+/* --- Hero --- */
+.hero {
+  padding-top: 88px;
+  padding-bottom: 64px;
+  position: relative;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+h1.headline {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.5;
+  margin: 0 0 28px;
+  max-width: 14ch;
+}
+h1.headline .brush {
+  position: relative;
+  white-space: nowrap;
+}
+h1.headline .brush::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 10px;
+  background: var(--indigo);
+  opacity: 0.16;
+  z-index: -1;
+  border-radius: 2px 6px 4px 8px / 6px 2px 8px 3px;
+}
+.lead {
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+
+.idcard {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 22px 26px;
+  max-width: 560px;
+  box-shadow: 3px 3px 0 var(--paper-deep);
+}
+.idcard .photo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    135deg,
+    #ddd6c4,
+    #ddd6c4 6px,
+    #e6e0d0 6px,
+    #e6e0d0 12px
+  );
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+  text-align: center;
+  border: 1px solid var(--rule);
+}
+
+/* ↓ 新しく、別のルールとして追加 */
+.idcard .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.idcard .meta {
+  font-size: 0.88rem;
+}
+.idcard .meta .name {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.idcard .meta .tags {
+  color: var(--ink-soft);
+}
+.idcard .meta .tags span {
+  display: inline-block;
+  margin: 2px 8px 0 0;
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  font-size: 0.76rem;
+  border-radius: 2px;
+}
+
+/* 1209追記 プロフィール写真を顔に寄せる */
+.idcard .photo img {
+  transform: scale(1.15);
+  object-position: center 20%;
+}
+/* 1209追記 折返し */
+.h2-note {
+  display: inline-block;
+  font-size: 0.7em;
+}
+
+.idcard .photo {
+  overflow: hidden;
+}
+/* 1209追記 */
+.card-title-row {
+  flex-wrap: wrap;
+}
+
+/* --- Section headers with stamp marks --- */
+.section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.stamp {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  flex-shrink: 0;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+}
+.stamp.jisseki {
+  background: var(--hanko);
+}
+.stamp.gakushu {
+  background: transparent;
+  color: var(--moss);
+  border: 2px solid var(--moss);
+  border-radius: 50%;
+}
+.stamp.teian {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 2px dashed var(--ink-soft);
+}
+.section-head h2 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.55rem;
+  margin: 0;
+}
+.section-sub {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0 0 34px 62px;
+}
+
+/* --- Work cards --- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 6px 0 var(--paper-deep);
+}
+
+.shot {
+  aspect-ratio: 16/10;
+  width: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #e3ddca,
+    #e3ddca 10px,
+    #ece6d6 10px,
+    #ece6d6 20px
+  );
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  gap: 6px;
+  text-align: center;
+  padding: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.shot .cam {
+  font-size: 1.4rem;
+}
+.shot.locked {
+  background: repeating-linear-gradient(
+    45deg,
+    #d9d2c6,
+    #d9d2c6 10px,
+    #e3ddcd 10px,
+    #e3ddcd 20px
+  );
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease,
+    filter 0.3s ease; /* transform, filter を追加 */
+}
+
+a.shot {
+  cursor: pointer;
+  display: block; /* 追加 */
+  overflow: hidden; /* 追加：拡大時のはみ出し防止 */
+}
+a.shot:hover img {
+  opacity: 0.85;
+  transform: scale(1.1); /* 追加 */
+  filter: saturate(150%); /* 追加 */
+}
+
+.shot.locked img {
+  filter: blur(3px) grayscale(30%);
+  opacity: 0.55;
+}
+.lockbadge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  font-size: 0.8rem;
+  background: rgba(36, 48, 61, 0.28);
+}
+.lockbadge .cam {
+  font-size: 1.5rem;
+}
+
+.card-body {
+  padding: 22px 24px 26px;
+}
+.card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  border-radius: 2px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 2px 9px;
+  border-radius: 2px;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+.badge.real {
+  background: var(--hanko);
+  color: #fff;
+}
+.badge.study {
+  border: 1px solid var(--moss);
+  color: var(--moss);
+}
+.badge.lock {
+  border: 1px solid var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+.card p.desc {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin: 10px 0 16px;
+}
+.role {
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+.role b {
+  color: var(--ink);
+}
+.toolrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.toolrow span {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+.note {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+.highlight {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  background: #fff;
+  border: 1px dashed var(--indigo);
+  padding: 10px 12px;
+  color: var(--ink);
+}
+.highlight b {
+  color: var(--indigo);
+}
+
+/* --- Tools strip --- */
+.toolstrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: center;
+}
+.toolstrip span {
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+}
+
+/* 1209追記 banner用*/
+.shot-banner {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.shot.shot-square {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.shot.shot-square img {
+  height: auto;
+}
+/* cardに収まるように追記 */
+.card {
+  min-width: 0;
+}
+
+/* --- Footer --- */
+footer {
+  padding: 56px 0 60px;
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  text-align: center;
+}
+footer .fmark {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+footer p {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 4px 0;
+}
+footer a {
+  color: var(--indigo);
+}
+/* .cta-main {
+  display: inline-block;
+  margin: 18px 0 30px;
+  background: var(--sunset);
+  color: #fff !important;
+  padding: 12px 34px;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--paper-deep);
+} */
+/* お問い合わせhover追記 */
+
+.cta-main {
+  display: inline-block;
+  margin: 18px 0 30px;
+  background: #ff9f5a;
+  color: #fff !important;
+  padding: 12px 34px;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--paper-deep);
+}
+
+.cta-main:hover {
+  background-color: #fff;
+  color: #ff9f5a !important;
+  box-shadow: 0px 0px 10px #ff9f5a;
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+
+.sns-lead {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 34px 0 10px;
+}
+.sns-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-size: 0.85rem;
+}
+.sns-row a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+}
+.sns-row a:hover {
+  color: var(--indigo);
+  border-color: var(--indigo);
+}
+
+/* 追記 */
+.footer-sns {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+.footer-sns i {
+  font-size: 24px;
+  color: #333;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.footer-sns a:hover i {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
+
+.icon-x:hover i {
+  color: #000000;
+}
+
+.icon-instagram:hover i {
+  background: linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.icon-youtube:hover i {
+  color: #ff0000;
+}
+
+/* --- reveal on scroll --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card {
+    transition: none;
+  }
+}
