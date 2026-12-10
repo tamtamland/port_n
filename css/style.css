@@ -179,6 +179,25 @@ body {
   margin: 0;
 }
 
+/* profile写真クレジット 12/10追記*/
+.idcard__figure {
+  margin: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idcard__credit {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #999;
+  line-height: 1.5;
+  /* text-align: center; */
+  text-align: center;
+  white-space: nowrap;
+}
+
 /* ===== 学習制作：小見出し（1208追記） ~.link-note===== */
 .sub-head {
   display: flex;
@@ -552,6 +571,13 @@ h1.headline .brush::after {
 @media (min-width: 760px) {
   .cards {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* PCでは2行目の改行を消す12/10クレジット表記追記 */
+  @media (min-width: 768px) {
+    .idcard__credit .u-sp {
+      display: none;
+    }
   }
 }
 
